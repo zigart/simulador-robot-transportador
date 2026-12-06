@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/robot-laplace/',
+  base: '/simulador-robot-transportador/',
   test: {
     environment: 'node',
   },
