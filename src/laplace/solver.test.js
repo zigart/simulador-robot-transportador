@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { compararConAnalitica } from '../numerics/rk4.js'
 import {
   A,
   D,
@@ -168,18 +167,6 @@ describe('solución de Laplace, ida y vuelta', () => {
     expect(etapa(9, { v0: 0.5 })).toBe('Velocidad constante')
   })
 
-  it('RK4 reproduce la analítica en los dos casos', () => {
-    for (const params of [
-      { x0: 0, v0: 0 },
-      { x0: 0, v0: 0.5 },
-      { x0: 1, v0: -0.25 },
-    ]) {
-      const { maxErrorX, maxErrorV } = compararConAnalitica(params, 10, 1e-3)
-      expect(maxErrorX).toBeLessThan(1e-6)
-      expect(maxErrorV).toBeLessThan(1e-6)
-    }
-  })
-
   it('con otros T y d el carro llega a d en T y vuelve al origen', () => {
     const casos = [
       { T: 2, d: 1 },
@@ -218,10 +205,6 @@ describe('solución de Laplace, ida y vuelta', () => {
     expect(posicion(2, conVelocidad)).toBeCloseTo(2, 8)
     expect(posicion(4, conVelocidad)).toBeCloseTo(2, 8)
     expect(velocidad(5, conVelocidad)).toBeCloseTo(0.5, 8)
-
-    const { maxErrorX, maxErrorV } = compararConAnalitica({ T: 2, d: 1, x0: 0.2, v0: -0.1 }, 6, 1e-3)
-    expect(maxErrorX).toBeLessThan(1e-6)
-    expect(maxErrorV).toBeLessThan(1e-6)
   })
 
   it('la forma por tramos general coincide con los retardos', () => {

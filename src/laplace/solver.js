@@ -25,20 +25,6 @@ export const OMEGA = (2 * Math.PI) / T
 export const A = (2 * Math.PI * D) / (T * T)
 export const TF_DEFAULT = 2.5 * T
 
-const SUPERSCRIPTS = {
-  '-': '⁻',
-  0: '⁰',
-  1: '¹',
-  2: '²',
-  3: '³',
-  4: '⁴',
-  5: '⁵',
-  6: '⁶',
-  7: '⁷',
-  8: '⁸',
-  9: '⁹',
-}
-
 function mcd(a, b) {
   let x = Math.abs(a)
   let y = Math.abs(b)
@@ -236,11 +222,4 @@ export function textoPi(valor) {
   }
 
   return formatEs(valor, 4)
-}
-
-export function exponenteUnicode(n) {
-  return String(n)
-    .split('')
-    .map((ch) => SUPERSCRIPTS[ch] ?? ch)
-    .join('')
 }

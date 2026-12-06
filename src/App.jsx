@@ -4,7 +4,6 @@ import Charts from './components/Charts.jsx'
 import Controls from './components/Controls.jsx'
 import LaplaceSteps from './components/LaplaceSteps.jsx'
 import Metrics from './components/Metrics.jsx'
-import Verification from './components/Verification.jsx'
 import { derivar } from './laplace/solver.js'
 import {
   alCambiarCampo,
@@ -90,7 +89,6 @@ function App() {
       <Animation T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} tf={sim.tf} resetToken={resetToken} />
       <Charts T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} tf={sim.tf} />
       <LaplaceSteps T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} />
-      <Verification T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} tf={sim.tf} />
     </main>
   )
 }
