@@ -5,11 +5,10 @@ import Controls from './components/Controls.jsx'
 import LaplaceSteps from './components/LaplaceSteps.jsx'
 import Metrics from './components/Metrics.jsx'
 import Verification from './components/Verification.jsx'
-import { D_DEFAULT, T_DEFAULT, TF_MAX, derivar } from './laplace/solver.js'
+import { derivar } from './laplace/solver.js'
 import {
   alCambiarCampo,
   leerQuery,
-  parseDecimal,
   sincronizarUrl,
   toInputString,
   validarEntrada,
@@ -50,12 +49,6 @@ function App() {
     aplicarEstado(parsed.estado)
   }
 
-  function handleEjemplo() {
-    const tfDraft = parseDecimal(draft.tf)
-    const tf = tfDraft != null && tfDraft > 0 && tfDraft <= TF_MAX ? tfDraft : sim.tf
-    aplicarEstado({ T: T_DEFAULT, d: D_DEFAULT, x0: 0, v0: 0.5, tf })
-  }
-
   return (
     <main className="app-shell">
       <div className="layout">
@@ -66,7 +59,6 @@ function App() {
           canSimular={parsed.isValid}
           onChange={updateField}
           onSimular={handleSimular}
-          onEjemplo={handleEjemplo}
         />
         <Metrics T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} tf={sim.tf} />
       </div>

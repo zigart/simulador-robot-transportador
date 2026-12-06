@@ -9,7 +9,7 @@ Los datos del problema son T (tiempo de ida), d (distancia de entrega), x(0) y x
 - ω = 2π/T
 - A = 2πd/T²
 
-así el carro llega justo a d en el instante T. Con los valores de fábrica T = 4 s y d = 2 m queda ω = π/2 y A = π/4. Al abrir la página, sin parámetros en la dirección, el carro parte del reposo: x(0) = 0 y x′(0) = 0. El tiempo final arranca en 2,5·T. **Simular** copia ese estado a la query `?T=4&d=2&x0=0&v0=0&tf=10`. El botón **v₀ = 0,5** es aparte: deja T, d y x(0) en los valores de fábrica y pone x′(0) = 0,5 m/s. Esa velocidad también se puede pasar en la dirección (`v0=0.5`); no es el estado de entrada.
+así el carro llega justo a d en el instante T. Con los valores de fábrica T = 4 s y d = 2 m queda ω = π/2 y A = π/4. Al abrir la página, sin parámetros en la dirección, el carro parte del reposo: x(0) = 0 y x′(0) = 0. El tiempo final arranca en 2,5·T. **Simular** copia ese estado a la query `?T=4&d=2&x0=0&v0=0&tf=10`.
 
 ## Desarrollo local
 
@@ -47,5 +47,5 @@ Si Pages sigue apuntando a la raíz del repo, el `index.html` de desarrollo pide
 ## Casos del trabajo
 
 - **Reposo** (entra así, T = 4 s, d = 2 m): x(0) = 0, x′(0) = 0. En 0 ≤ t < 4, x = t/2 − (1/π) sen(πt/2); en 4 ≤ t < 8, x = 4 − t/2 + (1/π) sen(πt/2); para t ≥ 8, x = 0. Llega a x(4) = 2 m y vuelve a x(8) = 0. En el camino, x(2) = 1 m y x(6) = 1 m.
-- **v₀ = 0,5**: x(t) = 0,5 t + x₁(t). Para t ≥ 8 s sigue con x(t) = 0,5 t y no se detiene.
+- **x′(0) = 0,5**, si se carga a mano: x(t) = 0,5 t + x₁(t). Para t ≥ 8 s sigue con x(t) = 0,5 t y no se detiene.
 - **General**: x(t) = x(0) + x′(0)·t + x₁(t).

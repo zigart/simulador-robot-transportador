@@ -27,15 +27,14 @@ function Field({ id, label, unit, value, onChange, error, wide }) {
   )
 }
 
-function Controls({ draft, errors, derivados, canSimular, onChange, onSimular, onEjemplo }) {
+function Controls({ draft, errors, derivados, canSimular, onChange, onSimular }) {
   return (
     <section className="panel">
       <div className="section-heading">
         <h2>Datos del problema</h2>
         <p>
           Cargá el tiempo de ida T, la distancia d y las condiciones iniciales, y apretá Simular.
-          ω y A salen de T y d. El ejemplo deja T = 4 s, d = 2 m y el carro en el origen con
-          x′(0) = 0,5 m/s.
+          ω y A salen de T y d.
         </p>
       </div>
 
@@ -97,9 +96,6 @@ function Controls({ draft, errors, derivados, canSimular, onChange, onSimular, o
         <div className="actions">
           <button type="submit" className="primary" disabled={!canSimular}>
             Simular
-          </button>
-          <button type="button" className="ghost" onClick={onEjemplo}>
-            v₀ = 0,5
           </button>
         </div>
       </form>
