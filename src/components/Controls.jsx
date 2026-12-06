@@ -1,8 +1,10 @@
-function Field({ id, label, unit, value, onChange, error }) {
+import { textoPi } from '../laplace/solver.js'
+
+function Field({ id, label, unit, value, onChange, error, wide }) {
   const errorId = error ? `${id}-error` : undefined
 
   return (
-    <label className="field" htmlFor={id}>
+    <label className={wide ? 'field field-span' : 'field'} htmlFor={id}>
       <span>
         {label} <small>({unit})</small>
       </span>
@@ -25,22 +27,21 @@ function Field({ id, label, unit, value, onChange, error }) {
   )
 }
 
-function Controls({ draft, errors, canSimular, onChange, onSimular, onEjemplo }) {
+function Controls({ draft, errors, derivados, canSimular, onChange, onSimular, onEjemplo }) {
   return (
     <section className="panel">
       <div className="section-heading">
-        <h2>Condiciones iniciales</h2>
+        <h2>Datos del problema</h2>
         <p>
-          El modelo de ida y vuelta está fijo. Editá x(0) y x′(0) y apretá Simular. El ejemplo
-          deja el carro en el origen con x′(0) = 0,5 m/s.
+          Cargá el tiempo de ida T, la distancia d y las condiciones iniciales, y apretá Simular.
+          ω y A salen de T y d. El ejemplo deja T = 4 s, d = 2 m y el carro en el origen con
+          x′(0) = 0,5 m/s.
         </p>
       </div>
 
-      <ul className="constants">
-        <li>A = π/4 m/s²</li>
-        <li>ω = π/2 rad/s</li>
-        <li>T = 4 s</li>
-        <li>d = 2 m</li>
+      <ul className="constants" aria-label="Parámetros derivados">
+        <li>ω = 2π/T{derivados ? ` = ${textoPi(derivados.omega)} rad/s` : ''}</li>
+        <li>A = 2πd/T²{derivados ? ` = ${textoPi(derivados.A)} m/s²` : ''}</li>
       </ul>
 
       <form
@@ -50,6 +51,22 @@ function Controls({ draft, errors, canSimular, onChange, onSimular, onEjemplo })
         }}
       >
         <div className="form-grid">
+          <Field
+            id="T"
+            label="Tiempo de ida T"
+            unit="s"
+            value={draft.T}
+            onChange={(value) => onChange('T', value)}
+            error={errors.T}
+          />
+          <Field
+            id="d"
+            label="Distancia de entrega d"
+            unit="m"
+            value={draft.d}
+            onChange={(value) => onChange('d', value)}
+            error={errors.d}
+          />
           <Field
             id="x0"
             label="Posición inicial x(0)"
@@ -73,6 +90,7 @@ function Controls({ draft, errors, canSimular, onChange, onSimular, onEjemplo })
             value={draft.tf}
             onChange={(value) => onChange('tf', value)}
             error={errors.tf}
+            wide
           />
         </div>
 

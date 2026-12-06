@@ -35,6 +35,20 @@ describe('caja del depósito', () => {
     expect(lejos.boxX).toBeGreaterThan(DROPOFF_X)
   })
 
+  it('con T = 2 s y d = 1 m deja la caja en x = 1', () => {
+    const params = { T: 2, d: 1, x0: 0, v0: 0 }
+    const plan = planificarCarga(params, 5)
+
+    expect(plan.grabT).toBe(0)
+    expect(plan.dropoff).toBe(1)
+    expect(plan.dropT).toBeGreaterThan(1.5)
+    expect(plan.dropT).toBeLessThan(2.3)
+
+    const fin = estadoCaja(plan, 4, params)
+    expect(fin.delivered).toBe(true)
+    expect(fin.boxX).toBe(1)
+  })
+
   it('si no pasa por el retiro, la caja queda en el origen', () => {
     const params = { x0: 5, v0: 0 }
     const plan = planificarCarga(params, 10)

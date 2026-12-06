@@ -2,11 +2,9 @@ import { useMemo } from 'react'
 import { exponenteUnicode, formatEs } from '../laplace/solver.js'
 import { compararConAnalitica } from '../numerics/rk4.js'
 
-function Verification({ x0, v0, tf }) {
-  const result = useMemo(
-    () => compararConAnalitica({ x0, v0 }, tf, 1e-3),
-    [x0, v0, tf],
-  )
+function Verification({ T, d, x0, v0, tf }) {
+  const params = useMemo(() => ({ T, d, x0, v0 }), [T, d, x0, v0])
+  const result = useMemo(() => compararConAnalitica(params, tf, 1e-3), [params, tf])
 
   const orden =
     result.maxErrorX > 0 && result.maxErrorX < 1

@@ -8,7 +8,7 @@ import {
   Tooltip,
 } from 'chart.js'
 import { Line } from 'react-chartjs-2'
-import { T, formatEs, serieTemporal } from '../laplace/solver.js'
+import { formatEs, serieTemporal } from '../laplace/solver.js'
 
 ChartJS.register(LineElement, LinearScale, PointElement, Tooltip, Legend)
 
@@ -28,7 +28,20 @@ function refLine(label, color, dash, x, yMin, yMax) {
   }
 }
 
-function makeChart(label, color, series, key, yLabel, tf) {
+function marcasTiempo(T, tf, yMin, yMax) {
+  const marcas = [
+    [T / 2, '#7c3aed', [4, 4]],
+    [T, '#d97706', [6, 4]],
+    [(3 * T) / 2, '#7c3aed', [4, 4]],
+    [2 * T, '#c2410c', [6, 4]],
+  ]
+
+  return marcas
+    .filter(([t]) => t > 0 && t <= tf + 1e-9)
+    .map(([t, color, dash]) => refLine(`t = ${formatEs(t, 2)} s`, color, dash, t, yMin, yMax))
+}
+
+function makeChart(label, color, series, key, yLabel, tf, T) {
   const values = series.map((point) => point[key])
   const yMin = Math.min(...values, 0)
   const yMax = Math.max(...values, 0)
@@ -46,10 +59,7 @@ function makeChart(label, color, series, key, yLabel, tf) {
           pointRadius: 0,
           tension: 0.05,
         },
-        refLine('t = 2 s', '#7c3aed', [4, 4], T / 2, yMin - pad, yMax + pad),
-        refLine('t = 4 s', '#d97706', [6, 4], T, yMin - pad, yMax + pad),
-        refLine('t = 6 s', '#7c3aed', [4, 4], (3 * T) / 2, yMin - pad, yMax + pad),
-        refLine('t = 8 s', '#c2410c', [6, 4], 2 * T, yMin - pad, yMax + pad),
+        ...marcasTiempo(T, tf, yMin - pad, yMax + pad),
       ],
     },
     options: {
@@ -90,19 +100,20 @@ function makeChart(label, color, series, key, yLabel, tf) {
   }
 }
 
-function Charts({ x0, v0, tf }) {
-  const series = useMemo(() => serieTemporal({ x0, v0 }, tf, 0.02), [x0, v0, tf])
-  const aChart = makeChart('a(t)', '#dc2626', series, 'a', 'a (m/s²)', tf)
-  const vChart = makeChart('v(t)', '#1d4ed8', series, 'v', 'v (m/s)', tf)
-  const xChart = makeChart('x(t)', '#15803d', series, 'x', 'x (m)', tf)
+function Charts({ T, d, x0, v0, tf }) {
+  const series = useMemo(() => serieTemporal({ T, d, x0, v0 }, tf, 0.02), [T, d, x0, v0, tf])
+  const aChart = makeChart('a(t)', '#dc2626', series, 'a', 'a (m/s²)', tf, T)
+  const vChart = makeChart('v(t)', '#1d4ed8', series, 'v', 'v (m/s)', tf, T)
+  const xChart = makeChart('x(t)', '#15803d', series, 'x', 'x (m)', tf, T)
+  const tiempos = [T / 2, T, (3 * T) / 2, 2 * T].filter((t) => t > 0 && t <= tf + 1e-9)
 
   return (
     <section className="panel">
       <div className="section-heading">
         <h2>Gráficos</h2>
         <p>
-          Aceleración, velocidad y posición. Las líneas marcan t = 2 s (π/ω), t = 4 s (T), t = 6 s
-          (3π/ω) y t = 8 s (2T).
+          Aceleración, velocidad y posición. Las líneas marcan t = T/2, t = T, t = 3T/2 y t = 2T
+          {tiempos.length > 0 ? ` (${tiempos.map((t) => `${formatEs(t, 2)} s`).join(', ')})` : ''}.
         </p>
       </div>
       <div className="charts-stack">
