@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { bahias, estadoCaja, planificarCarga } from '../animation/carga.js'
+import {
+  ESTADOS_CAJA,
+  ESTADOS_MOVIMIENTO,
+  anchoEntero,
+  formatoLectura,
+} from '../animation/lectura.js'
 import { aceleracion, etapa, formatEs, posicion, velocidad } from '../laplace/solver.js'
 
 const WHEEL_R_M = 0.068
@@ -37,6 +43,50 @@ function pasoEscala(span, width) {
     if (candidato <= objetivo * 1.35) paso = candidato
   }
   return paso
+}
+
+function cotasLectura(params, tf) {
+  const pasos = 240
+  let maxX = 0
+  let maxV = 0
+  let maxA = 0
+  for (let i = 0; i <= pasos; i += 1) {
+    const t = (tf * i) / pasos
+    maxX = Math.max(maxX, Math.abs(posicion(t, params)))
+    maxV = Math.max(maxV, Math.abs(velocidad(t, params)))
+    maxA = Math.max(maxA, Math.abs(aceleracion(t, params)))
+  }
+  return {
+    t: anchoEntero(tf, 2),
+    x: anchoEntero(maxX, 2),
+    v: anchoEntero(maxV, 2),
+    a: anchoEntero(maxA, 2),
+  }
+}
+
+function PastillaNumero({ etiqueta, valor, enteros, unidad }) {
+  return (
+    <span className="lectura">
+      <span className="lectura-etiq">{etiqueta}</span>
+      <span className="lectura-num">{formatoLectura(valor, 2, enteros)}</span>
+      <span className="lectura-uni">{`\u00a0${unidad}`}</span>
+    </span>
+  )
+}
+
+function PastillaEstado({ texto, opciones, className }) {
+  return (
+    <span className={className}>
+      <span className="estado-fijo">
+        <span className="estado-sizer" aria-hidden="true">
+          {opciones.map((opcion) => (
+            <span key={opcion}>{opcion}</span>
+          ))}
+        </span>
+        <span className="estado-valor">{texto}</span>
+      </span>
+    </span>
+  )
 }
 
 function textoCaja(caja) {
@@ -364,6 +414,7 @@ function Animation({ T, d, x0, v0, tf, resetToken }) {
   const a = aceleracion(t, params)
   const plan = useMemo(() => planificarCarga(params, tf), [params, tf])
   const caja = estadoCaja(plan, t, params)
+  const cotas = useMemo(() => cotasLectura(params, tf), [params, tf])
 
   useEffect(() => {
     const node = frameRef.current
@@ -431,12 +482,12 @@ function Animation({ T, d, x0, v0, tf, resetToken }) {
       </div>
 
       <div className="readouts">
-        <span>t = {formatEs(t, 3)} s</span>
-        <span>x = {formatEs(x, 4)} m</span>
-        <span>v = {formatEs(v, 4)} m/s</span>
-        <span>a = {formatEs(a, 4)} m/s²</span>
-        <span className="etapa">{etapa(t, params)}</span>
-        <span className="chip-caja">{textoCaja(caja)}</span>
+        <PastillaNumero etiqueta="t =" valor={t} enteros={cotas.t} unidad="s" />
+        <PastillaNumero etiqueta="x =" valor={x} enteros={cotas.x} unidad="m" />
+        <PastillaNumero etiqueta="v =" valor={v} enteros={cotas.v} unidad="m/s" />
+        <PastillaNumero etiqueta="a =" valor={a} enteros={cotas.a} unidad="m/s²" />
+        <PastillaEstado texto={etapa(t, params)} opciones={ESTADOS_MOVIMIENTO} className="etapa" />
+        <PastillaEstado texto={textoCaja(caja)} opciones={ESTADOS_CAJA} className="chip-caja" />
       </div>
 
       <div className="scene-frame" ref={frameRef}>
