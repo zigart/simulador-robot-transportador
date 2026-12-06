@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { estadoCaja, planificarCarga } from '../animation/carga.js'
+import { bahias, estadoCaja, planificarCarga } from '../animation/carga.js'
 import { aceleracion, etapa, formatEs, posicion, velocidad } from '../laplace/solver.js'
 
 const WHEEL_R_M = 0.068
@@ -20,8 +20,8 @@ function elegirSpan(width, d) {
   return maxSpan
 }
 
-function encuadre(x, span, d) {
-  const izquierda = -margenGuia(d)
+function encuadre(x, span, d, x0 = 0) {
+  const izquierda = x0 - margenGuia(d)
   const pad = Math.max(0.4, Math.min(0.75, span * 0.18))
   let cam = izquierda
   if (x < cam + pad) cam = x - pad
@@ -125,19 +125,19 @@ function Chip({ x, y, text, fill, anchor }) {
   )
 }
 
-function estacionesDe(d) {
+function estacionesDe(retiro, entrega) {
   return [
-    { x: 0, nombre: 'RETIRO', chip: 'Retiro', fill: '#1d4ed8' },
-    { x: d, nombre: 'ENTREGA', chip: 'Entrega', fill: '#15803d' },
+    { x: retiro, nombre: 'RETIRO', chip: 'Retiro', fill: '#1d4ed8' },
+    { x: entrega, nombre: 'ENTREGA', chip: 'Entrega', fill: '#15803d' },
   ]
 }
 
-function clasificarEstaciones(width, X, d) {
+function clasificarEstaciones(width, X, retiro, entrega) {
   const puestos = []
   const izquierda = []
   const derecha = []
 
-  for (const estacion of estacionesDe(d)) {
+  for (const estacion of estacionesDe(retiro, entrega)) {
     const px = X(estacion.x)
     if (px >= 52 && px <= width - 62) puestos.push({ ...estacion, px })
     else if (px < 52) izquierda.push(estacion)
@@ -147,10 +147,11 @@ function clasificarEstaciones(width, X, d) {
   return { puestos, izquierda, derecha }
 }
 
-function Escena({ width, x, v, caja, d }) {
+function Escena({ width, x, v, caja, d, x0 }) {
+  const { retiro, entrega } = bahias({ x0, d })
   const span = elegirSpan(width, d)
   const ppm = width / span
-  const camLeft = encuadre(x, span, d)
+  const camLeft = encuadre(x, span, d, retiro)
   const X = (meters) => (meters - camLeft) * ppm
 
   const wheelR = WHEEL_R_M * ppm
@@ -176,14 +177,14 @@ function Escena({ width, x, v, caja, d }) {
   for (let m = first; m <= last + paso * 1e-6; m += paso) {
     ticks.push(Number(m.toFixed(6)))
   }
-  for (const marca of [0, d]) {
+  for (const marca of [retiro, entrega]) {
     if (!ticks.some((m) => Math.abs(m - marca) < paso * 0.08)) ticks.push(marca)
   }
   ticks.sort((a, b) => a - b)
 
   const boxCenter = X(caja.boxX)
   const led = Math.abs(v) < 0.05 ? '#94a3b8' : v > 0 ? '#22c55e' : '#f59e0b'
-  const estaciones = clasificarEstaciones(width, X, d)
+  const estaciones = clasificarEstaciones(width, X, retiro, entrega)
   const cadaMayor = paso >= 1 ? paso : Math.min(1, paso * 2)
 
   return (
@@ -193,7 +194,7 @@ function Escena({ width, x, v, caja, d }) {
       width="100%"
       role="img"
       style={{ fontFamily: 'Segoe UI, Helvetica Neue, Arial, sans-serif' }}
-      aria-label={`Carro del depósito en x = ${formatEs(x, 2)} metros. ${textoCaja(caja)}. Entrega en ${formatEs(d, 2)} metros.`}
+      aria-label={`Carro del depósito en x = ${formatEs(x, 2)} metros. ${textoCaja(caja)}. Entrega en ${formatEs(entrega, 2)} metros.`}
     >
       <defs>
         <linearGradient id="deposito-floor" x1="0" y1="0" x2="0" y2="1">
@@ -215,14 +216,14 @@ function Escena({ width, x, v, caja, d }) {
       <rect y={railY} width={width} height={height - railY} fill="url(#deposito-floor)" />
 
       <rect
-        x={X(-zoneW / 2)}
+        x={X(retiro - zoneW / 2)}
         y={railY}
         width={zoneW * ppm}
         height={Math.min(36, height - railY - 28)}
         fill="rgba(29, 78, 216, 0.16)"
       />
       <rect
-        x={X(d - zoneW / 2)}
+        x={X(entrega - zoneW / 2)}
         y={railY}
         width={zoneW * ppm}
         height={Math.min(36, height - railY - 28)}
@@ -234,8 +235,8 @@ function Escena({ width, x, v, caja, d }) {
         const px = X(m)
         if (px < -20 || px > width + 20) return null
         const major = Math.abs(m / cadaMayor - Math.round(m / cadaMayor)) < 1e-4
-        const esEntrega = Math.abs(m - d) < paso * 0.08
-        const esRetiro = Math.abs(m) < paso * 0.08
+        const esEntrega = Math.abs(m - entrega) < paso * 0.08
+        const esRetiro = Math.abs(m - retiro) < paso * 0.08
         return (
           <g key={m}>
             <line
@@ -264,9 +265,9 @@ function Escena({ width, x, v, caja, d }) {
 
       <rect x="0" y={railY - 6} width={width} height="11" fill="url(#deposito-rail)" />
       <rect
-        x={X(Math.min(0, d))}
+        x={X(Math.min(retiro, entrega))}
         y={railY - 6}
-        width={Math.abs(X(d) - X(0))}
+        width={Math.abs(X(entrega) - X(retiro))}
         height="11"
         fill="#0f766e"
         opacity="0.72"
@@ -281,8 +282,8 @@ function Escena({ width, x, v, caja, d }) {
         <Poste key={`poste-${estacion.nombre}`} x={estacion.px} y={signY} postTo={railY} />
       ))}
 
-      <Pallet center={X(0)} deckY={deckY} railY={railY} ppm={ppm} anchoM={palletW} />
-      <Pallet center={X(d)} deckY={deckY} railY={railY} ppm={ppm} anchoM={palletW} />
+      <Pallet center={X(retiro)} deckY={deckY} railY={railY} ppm={ppm} anchoM={palletW} />
+      <Pallet center={X(entrega)} deckY={deckY} railY={railY} ppm={ppm} anchoM={palletW} />
 
       <ellipse cx={cx} cy={railY + 5} rx={bodyW * 0.46} ry="5" fill="rgba(15, 23, 42, 0.28)" />
       <rect x={cx - bodyW / 2} y={deckY} width={bodyW} height={bodyH} rx="7" fill="url(#deposito-chassis)" />
@@ -440,7 +441,7 @@ function Animation({ T, d, x0, v0, tf, resetToken }) {
 
       <div className="scene-frame" ref={frameRef}>
         {width > 0 ? (
-          <Escena width={width} x={x} v={v} caja={caja} d={d} />
+          <Escena width={width} x={x} v={v} caja={caja} d={d} x0={x0} />
         ) : (
           <div className="scene-placeholder" />
         )}
