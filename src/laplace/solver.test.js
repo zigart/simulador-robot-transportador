@@ -6,11 +6,13 @@ import {
   OMEGA,
   T,
   aceleracion,
+  derivar,
   etapa,
   formatEs,
   formatMath,
   metricas,
   posicion,
+  textoPi,
   velocidad,
 } from './solver.js'
 
@@ -66,7 +68,9 @@ describe('solución de Laplace, ida y vuelta', () => {
       expect(aceleracion(t)).toBeCloseTo(rhs(t), 8)
     }
 
+    expect(posicion(2, params)).toBeCloseTo(1, 10)
     expect(posicion(4, params)).toBeCloseTo(2, 10)
+    expect(posicion(6, params)).toBeCloseTo(1, 10)
     expect(posicion(8, params)).toBeCloseTo(0, 10)
     expect(velocidad(2, params)).toBeCloseTo(1, 8)
     expect(velocidad(6, params)).toBeCloseTo(-1, 8)
@@ -96,6 +100,7 @@ describe('solución de Laplace, ida y vuelta', () => {
       expect(aceleracion(t)).toBeCloseTo(a1(t), 8)
     }
 
+    expect(posicion(4, params)).toBeCloseTo(4, 10)
     expect(posicion(8, params)).toBeCloseTo(4, 10)
     expect(posicion(9, params)).toBeCloseTo(4.5, 10)
     expect(velocidad(9, params)).toBeCloseTo(0.5, 10)
@@ -173,6 +178,71 @@ describe('solución de Laplace, ida y vuelta', () => {
       expect(maxErrorX).toBeLessThan(1e-6)
       expect(maxErrorV).toBeLessThan(1e-6)
     }
+  })
+
+  it('con otros T y d el carro llega a d en T y vuelve al origen', () => {
+    const casos = [
+      { T: 2, d: 1 },
+      { T: 6, d: 3 },
+      { T: 5, d: 1.5 },
+    ]
+
+    for (const { T: periodo, d } of casos) {
+      const { A: amplitud, omega } = derivar(periodo, d)
+      expect(omega).toBeCloseTo((2 * Math.PI) / periodo, 12)
+      expect(amplitud).toBeCloseTo((2 * Math.PI * d) / periodo ** 2, 12)
+
+      const reposo = { T: periodo, d, x0: 0, v0: 0 }
+      expect(posicion(periodo, reposo)).toBeCloseTo(d, 8)
+      expect(posicion(2 * periodo, reposo)).toBeCloseTo(0, 8)
+      expect(velocidad(periodo, reposo)).toBeCloseTo(0, 8)
+      expect(velocidad(2 * periodo, reposo)).toBeCloseTo(0, 8)
+      expect(aceleracion(2 * periodo + 0.5, reposo)).toBeCloseTo(0, 8)
+
+      const mitad = periodo / 2
+      const xMitad =
+        (d / periodo) * mitad - (d / (2 * Math.PI)) * Math.sin((2 * Math.PI * mitad) / periodo)
+      expect(posicion(mitad, reposo)).toBeCloseTo(xMitad, 8)
+    }
+
+    const corto = { T: 2, d: 1, x0: 0, v0: 0 }
+    expect(posicion(2, corto)).toBeCloseTo(1, 10)
+    expect(posicion(4, corto)).toBeCloseTo(0, 10)
+    expect(etapa(0.4, corto)).toBe('Aceleración de ida')
+    expect(etapa(1.2, corto)).toBe('Frenado de ida')
+    expect(etapa(2.4, corto)).toBe('Aceleración de vuelta')
+    expect(etapa(3.2, corto)).toBe('Frenado de vuelta')
+    expect(etapa(5, corto)).toBe('Reposo')
+
+    const conVelocidad = { T: 2, d: 1, x0: 0, v0: 0.5 }
+    expect(posicion(2, conVelocidad)).toBeCloseTo(2, 8)
+    expect(posicion(4, conVelocidad)).toBeCloseTo(2, 8)
+    expect(velocidad(5, conVelocidad)).toBeCloseTo(0.5, 8)
+
+    const { maxErrorX, maxErrorV } = compararConAnalitica({ T: 2, d: 1, x0: 0.2, v0: -0.1 }, 6, 1e-3)
+    expect(maxErrorX).toBeLessThan(1e-6)
+    expect(maxErrorV).toBeLessThan(1e-6)
+  })
+
+  it('la forma por tramos general coincide con los retardos', () => {
+    function x1(t, periodo, d) {
+      const s = Math.sin((2 * Math.PI * t) / periodo)
+      if (t < periodo) return (d / periodo) * t - (d / (2 * Math.PI)) * s
+      if (t < 2 * periodo) return 2 * d - (d / periodo) * t + (d / (2 * Math.PI)) * s
+      return 0
+    }
+
+    for (const t of [0, 0.5, 1.25, 2, 3, 4, 5]) {
+      const params = { T: 2, d: 1, x0: -0.4, v0: 0.2 }
+      expect(posicion(t, params)).toBeCloseTo(params.x0 + params.v0 * t + x1(t, 2, 1), 8)
+    }
+  })
+
+  it('formatea múltiplos de π y decimales en castellano', () => {
+    expect(textoPi(Math.PI / 4)).toBe('π/4')
+    expect(textoPi(Math.PI / 2)).toBe('π/2')
+    expect(textoPi(Math.PI)).toBe('π')
+    expect(textoPi((2 * Math.PI) / 3)).toBe('2π/3')
   })
 
   it('formatea en castellano y en LaTeX con coma decimal', () => {

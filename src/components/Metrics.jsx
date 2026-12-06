@@ -1,13 +1,18 @@
 import { formatEs, metricas } from '../laplace/solver.js'
 
-function Metrics({ x0, v0, tf }) {
-  const m = metricas({ x0, v0 }, tf)
+function Metrics({ T, d, x0, v0, tf }) {
+  const params = { T, d, x0, v0 }
+  const m = metricas(params, tf)
+  const ida = formatEs(m.T, 2)
+  const vuelta = formatEs(m.dosT, 2)
 
   return (
     <section className="panel metrics-panel">
       <div className="section-heading">
         <h2>Métricas</h2>
-        <p>Ida y vuelta en el intervalo de 0 a {formatEs(tf, 2)} s.</p>
+        <p>
+          Ida de {formatEs(m.d, 2)} m en {ida} s, y vuelta, sobre 0 a {formatEs(tf, 2)} s.
+        </p>
       </div>
       <div className="metrics-grid">
         <article>
@@ -27,11 +32,11 @@ function Metrics({ x0, v0, tf }) {
           <strong>{formatEs(m.desplazamiento, 4)} m</strong>
         </article>
         <article>
-          <span>Posición al terminar la ida, x(4 s)</span>
+          <span>Posición al terminar la ida, x({ida} s)</span>
           <strong>{formatEs(m.xT, 4)} m</strong>
         </article>
         <article>
-          <span>Posición al terminar la vuelta, x(8 s)</span>
+          <span>Posición al terminar la vuelta, x({vuelta} s)</span>
           <strong>{formatEs(m.x2T, 4)} m</strong>
         </article>
         <article>
@@ -45,13 +50,13 @@ function Metrics({ x0, v0, tf }) {
       </div>
       {v0 === 0 ? (
         <p className="hint">
-          Con x′(0) = 0, desde los {formatEs(m.dosT, 0)} s el carro queda en reposo
-          {x0 === 0 ? ' y, si salió del origen, x(8 s) = 0.' : '.'}
+          Con x′(0) = 0, desde los {vuelta} s el carro queda en reposo
+          {x0 === 0 ? ` y, si salió del origen, x(${vuelta} s) = 0.` : '.'}
         </p>
       ) : (
         <p className="hint">
-          Con x′(0) ≠ 0, después de los 8 s no se detiene: sigue a {formatEs(v0, 3)} m/s y la
-          posición es x(0) + x′(0)·t.
+          Con x′(0) ≠ 0, después de los {vuelta} s no se detiene: sigue a {formatEs(v0, 3)} m/s y
+          la posición es x(0) + x′(0)·t.
         </p>
       )}
     </section>

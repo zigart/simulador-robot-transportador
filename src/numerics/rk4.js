@@ -16,16 +16,16 @@ export function integrarRK4(params, tf, dt = 1e-3) {
 
   for (let i = 0; i < steps; i += 1) {
     const k1x = v
-    const k1v = aceleracion(t)
+    const k1v = aceleracion(t, params)
 
     const k2x = v + 0.5 * h * k1v
-    const k2v = aceleracion(t + 0.5 * h)
+    const k2v = aceleracion(t + 0.5 * h, params)
 
     const k3x = v + 0.5 * h * k2v
-    const k3v = aceleracion(t + 0.5 * h)
+    const k3v = aceleracion(t + 0.5 * h, params)
 
     const k4x = v + h * k3v
-    const k4v = aceleracion(t + h)
+    const k4v = aceleracion(t + h, params)
 
     x += (h / 6) * (k1x + 2 * k2x + 2 * k3x + k4x)
     v += (h / 6) * (k1v + 2 * k2v + 2 * k3v + k4v)
