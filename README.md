@@ -2,7 +2,7 @@
 
 Simulador web, 100 % en el navegador, del carro que sale por una guía recta, recorre una distancia d y vuelve. La aceleración es senoidal y la ecuación diferencial se resuelve con la transformada de Laplace.
 
-La aplicación muestra los pasos, los gráficos de a(t), v(t) y x(t), la animación y las métricas.
+La aplicación muestra las ecuaciones de la solución, los gráficos de a(t), v(t) y x(t), la animación y las métricas.
 
 Los datos del problema son T (tiempo de ida), d (distancia de entrega), x(0) y x′(0). De T y d salen
 
