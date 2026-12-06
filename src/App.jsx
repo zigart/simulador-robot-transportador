@@ -58,17 +58,6 @@ function App() {
 
   return (
     <main className="app-shell">
-      <header className="hero">
-        <p className="eyebrow">UNTREF · Matemáticas Especiales · Ingeniería en Computación</p>
-        <h1>Carro en una guía recta, con la transformada de Laplace</h1>
-        <p className="lead">
-          El carro de un depósito sale por la guía, recorre una distancia d y vuelve. Con ω = 2π/T
-          y A = 2πd/T² llega justo hasta d en el tiempo T y, si parte del reposo, se detiene. La
-          ecuación se resuelve con la transformada de Laplace. Cargá T, d, x(0) y x′(0): la
-          simulación, los gráficos y un RK4 independiente usan esa solución.
-        </p>
-      </header>
-
       <div className="layout">
         <Controls
           draft={draft}

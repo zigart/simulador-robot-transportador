@@ -9,7 +9,7 @@ Los datos del problema son T (tiempo de ida), d (distancia de entrega), x(0) y x
 - ω = 2π/T
 - A = 2πd/T²
 
-así el carro llega justo a d en el instante T. Con los valores de fábrica T = 4 s y d = 2 m queda ω = π/2 y A = π/4. El tiempo final arranca en 2,5·T si la dirección no trae `tf`. El botón **v₀ = 0,5** deja T = 4 s, d = 2 m, x(0) = 0 y x′(0) = 0,5 m/s. **Simular** copia el estado a la query: `?T=4&d=2&x0=0&v0=0.5&tf=10`.
+así el carro llega justo a d en el instante T. Con los valores de fábrica T = 4 s y d = 2 m queda ω = π/2 y A = π/4. Al abrir la página, sin parámetros en la dirección, el carro parte del reposo: x(0) = 0 y x′(0) = 0. El tiempo final arranca en 2,5·T. **Simular** copia ese estado a la query `?T=4&d=2&x0=0&v0=0&tf=10`. El botón **v₀ = 0,5** es aparte: deja T, d y x(0) en los valores de fábrica y pone x′(0) = 0,5 m/s. Esa velocidad también se puede pasar en la dirección (`v0=0.5`); no es el estado de entrada.
 
 ## Desarrollo local
 

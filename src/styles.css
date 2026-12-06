@@ -46,40 +46,16 @@ button {
 .app-shell {
   width: min(1180px, calc(100% - 2rem));
   margin: 0 auto;
-  padding: 1.5rem 0 3rem;
+  padding: 1rem 0 3rem;
 }
 
-.hero {
-  margin-bottom: 1.25rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.55rem;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-h1, h2, h3 {
+h2, h3 {
   margin: 0;
   color: var(--ink);
 }
 
-h1 {
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  line-height: 1.15;
-  max-width: 18ch;
-}
-
-.lead, .section-heading p, .hint, .derived, .verify-note, .notice {
+.section-heading p, .hint, .derived, .verify-note, .notice {
   color: var(--muted);
-}
-
-.lead {
-  margin: 0.85rem 0 0;
-  max-width: 70ch;
 }
 
 .layout {
@@ -394,10 +370,6 @@ input:focus-visible {
   .anim-controls input[type="range"] {
     grid-column: 1 / -1;
   }
-
-  h1 {
-    max-width: none;
-  }
 }
 
 @media (max-width: 520px) {
@@ -414,15 +386,6 @@ input:focus-visible {
 
   .panel {
     padding: 0.9rem;
-  }
-
-  h1 {
-    font-size: clamp(1.45rem, 7vw, 2rem);
-  }
-
-  .eyebrow {
-    letter-spacing: 0.04em;
-    font-size: 0.75rem;
   }
 
   .chart-box {
