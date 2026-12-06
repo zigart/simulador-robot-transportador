@@ -150,24 +150,22 @@ function clasificarEstaciones(width, X, d) {
 function Escena({ width, x, v, caja, d }) {
   const span = elegirSpan(width, d)
   const ppm = width / span
-  const height = Math.round(Math.min(460, Math.max(width < 560 ? 292 : 360, ppm * 1.62)))
   const camLeft = encuadre(x, span, d)
   const X = (meters) => (meters - camLeft) * ppm
-  const compact = width < 640
 
-  const railY = Math.round(height * 0.74)
   const wheelR = WHEEL_R_M * ppm
   const bodyW = 0.78 * ppm
   const bodyH = Math.max(16, 0.14 * ppm)
+  const boxW = 0.34 * ppm
+  const boxH = 0.26 * ppm
+  const signY = 12
+  const railY = Math.round(signY + 28 + wheelR * 2.2 + bodyH + boxH + 16)
+  const height = railY + 52
   const wheelCy = railY - wheelR
   const bodyBottom = wheelCy - wheelR * 0.05
   const deckY = bodyBottom - bodyH
-  const boxW = 0.34 * ppm
-  const boxH = 0.26 * ppm
   const cx = X(x)
   const angle = (x / WHEEL_R_M) * (180 / Math.PI)
-  const wallBottom = compact ? 46 : Math.round(height * 0.32)
-  const signY = Math.max(compact ? 11 : wallBottom + 16, 12)
   const palletW = Math.min(0.52, Math.max(0.18, d * 0.26))
   const zoneW = Math.min(0.7, Math.max(0.16, d * 0.35))
   const paso = pasoEscala(span, width)
@@ -183,17 +181,8 @@ function Escena({ width, x, v, caja, d }) {
   }
   ticks.sort((a, b) => a - b)
 
-  const shelves = []
-  if (!compact) {
-    const from = Math.floor(camLeft) - 1
-    const to = camLeft + span + 1
-    const shelfStep = span > 12 ? 2.4 : 1.2
-    for (let m = from; m < to; m += shelfStep) shelves.push(m)
-  }
-
   const boxCenter = X(caja.boxX)
   const led = Math.abs(v) < 0.05 ? '#94a3b8' : v > 0 ? '#22c55e' : '#f59e0b'
-  const binColors = ['#b45309', '#0f766e', '#1d4ed8', '#9f1239']
   const estaciones = clasificarEstaciones(width, X, d)
   const cadaMayor = paso >= 1 ? paso : Math.min(1, paso * 2)
 
@@ -222,31 +211,7 @@ function Escena({ width, x, v, caja, d }) {
         </linearGradient>
       </defs>
 
-      <rect width={width} height={height} fill="#1f2937" />
-      {shelves.map((m, index) => {
-        const sx = X(m)
-        const sw = 0.95 * ppm
-        const sh = wallBottom - 18
-        return (
-          <g key={m}>
-            <rect x={sx} y={16} width={sw} height={sh} rx="3" fill="#334155" />
-            {[0.16, 0.42, 0.68].map((row, rowIndex) => (
-              <rect
-                key={row}
-                x={sx + 5}
-                y={16 + sh * row}
-                width={sw - 10}
-                height={sh * 0.18}
-                rx="2"
-                fill={binColors[(index + rowIndex) % binColors.length]}
-                opacity="0.9"
-              />
-            ))}
-          </g>
-        )
-      })}
-
-      <rect y={wallBottom} width={width} height={railY - wallBottom} fill="#e2e8f0" />
+      <rect width={width} height={railY} fill="#e2e8f0" />
       <rect y={railY} width={width} height={height - railY} fill="url(#deposito-floor)" />
 
       <rect
