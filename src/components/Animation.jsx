@@ -427,11 +427,6 @@ function Animation({ T, d, x0, v0, tf, resetToken }) {
     <section className="panel">
       <div className="section-heading">
         <h2>Simulación en el depósito</h2>
-        <p>
-          El carro sigue x(t) sobre la guía de {formatEs(d, 2)} m. Si sale del reposo en el origen,
-          saca la caja del retiro, la deja en la entrega y vuelve. Si x′(0) no es cero, no se
-          detiene y la vista lo acompaña más allá de la bahía.
-        </p>
       </div>
 
       <div className="readouts">
