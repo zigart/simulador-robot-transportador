@@ -26,7 +26,7 @@ Con host explícito:
 npm run dev -- --host 127.0.0.1
 ```
 
-y entrá a `http://127.0.0.1:5173/robot-laplace/`.
+y entrá a `http://127.0.0.1:5173/simulador-robot-transportador/`.
 
 ## Build de producción
 
@@ -42,7 +42,7 @@ npm test
 
 ## GitHub Pages
 
-La base de Vite es `/robot-laplace/`. El workflow `.github/workflows/deploy.yml` publica `dist/` en GitHub Pages cuando se pushea a `main`.
+La base de Vite es `/simulador-robot-transportador/`, el nombre del repositorio en GitHub Pages. El workflow `.github/workflows/deploy.yml` publica `dist/` al pushear a `main`. El sitio queda en `https://zigart.github.io/simulador-robot-transportador/` después de activar Pages con origen “GitHub Actions”.
 
 ## Casos del trabajo
 
