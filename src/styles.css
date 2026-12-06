@@ -54,7 +54,7 @@ h2, h3 {
   color: var(--ink);
 }
 
-.section-heading p, .hint, .derived, .verify-note, .notice {
+.section-heading p, .hint, .derived, .notice {
   color: var(--muted);
 }
 
@@ -327,10 +327,6 @@ button:disabled {
 
 .katex-display {
   margin: 0.45rem 0;
-}
-
-.verify-note {
-  margin: 0.9rem 0 0;
 }
 
 .readouts .etapa {
