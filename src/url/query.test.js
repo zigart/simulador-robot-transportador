@@ -3,6 +3,7 @@ import { D_DEFAULT, D_MAX, T_DEFAULT, T_MAX, TF_DEFAULT, TF_MAX } from '../lapla
 import {
   alCambiarCampo,
   construirQuery,
+  estadoInicial,
   leerQuery,
   parseDecimal,
   toInputString,
@@ -10,11 +11,22 @@ import {
 } from './query.js'
 
 describe('query de los datos del problema', () => {
-  it('arranca en reposo, con T = 4 s, d = 2 m y tf = 2,5 T', () => {
-    const base = { T: T_DEFAULT, d: D_DEFAULT, x0: 0, v0: 0, tf: TF_DEFAULT }
+  it('el estado por defecto es reposo en el origen y no precarga v0 = 0,5', () => {
+    const reposo = { T: 4, d: 2, x0: 0, v0: 0, tf: 10 }
+
+    expect(T_DEFAULT).toBe(4)
+    expect(D_DEFAULT).toBe(2)
     expect(TF_DEFAULT).toBe(10)
-    expect(leerQuery('')).toEqual(base)
-    expect(leerQuery('?')).toEqual(base)
+    expect(estadoInicial()).toEqual(reposo)
+
+    for (const search of ['', '?', '?T=', '?d=', '?x0=', '?v0=', '?tf=']) {
+      expect(leerQuery(search)).toEqual(reposo)
+    }
+
+    expect(toInputString(reposo.v0)).toBe('0')
+    expect(construirQuery(reposo)).toBe('?T=4&d=2&x0=0&v0=0&tf=10')
+    expect(leerQuery('?v0=0.5')).toMatchObject({ T: 4, d: 2, x0: 0, v0: 0.5, tf: 10 })
+    expect(leerQuery('?v0=0,5').v0).toBe(0.5)
   })
 
   it('acepta coma decimal y redondea el viaje de ida', () => {
