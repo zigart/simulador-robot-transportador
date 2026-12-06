@@ -233,12 +233,41 @@ button:disabled {
   font-weight: 650;
 }
 
-.readouts span {
+.readouts > span {
   background: #f8fafc;
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.28rem 0.7rem;
   font-size: 0.92rem;
+}
+
+.lectura-num {
+  display: inline-block;
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", "Source Code Pro", monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.estado-fijo {
+  display: inline-grid;
+}
+
+.estado-sizer,
+.estado-valor {
+  grid-area: 1 / 1;
+}
+
+.estado-sizer {
+  visibility: hidden;
+  display: inline-grid;
+}
+
+.estado-sizer > span,
+.estado-valor {
+  grid-area: 1 / 1;
+  white-space: nowrap;
 }
 
 .scene-frame {
