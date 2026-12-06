@@ -10,9 +10,15 @@ function Field({ id, label, unit, value, onChange, error, wide }) {
       </span>
       <input
         id={id}
+        name={`dato-${id}`}
         type="text"
         inputMode="decimal"
         autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        data-lpignore="true"
+        data-1p-ignore="true"
         value={value}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={errorId}
@@ -27,7 +33,7 @@ function Field({ id, label, unit, value, onChange, error, wide }) {
   )
 }
 
-function Controls({ draft, errors, derivados, canSimular, onChange, onSimular }) {
+function Controls({ draft, errors, derivados, canSimular, onChange, onSimular, onInteractuar }) {
   return (
     <section className="panel">
       <div className="section-heading">
@@ -44,6 +50,9 @@ function Controls({ draft, errors, derivados, canSimular, onChange, onSimular })
       </ul>
 
       <form
+        autoComplete="off"
+        onPointerDown={onInteractuar}
+        onKeyDown={onInteractuar}
         onSubmit={(event) => {
           event.preventDefault()
           onSimular()

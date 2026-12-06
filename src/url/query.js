@@ -26,6 +26,12 @@ export function estadoInicial(periodo = T_DEFAULT) {
   }
 }
 
+/** Sin datos en la dirección: el caso de reposo, no lo que el navegador recuerde del formulario. */
+export function visitaSinDatos(search = '') {
+  const raw = search.startsWith('?') ? search.slice(1) : search
+  return raw.trim() === ''
+}
+
 function dentro(value, min, max) {
   return value != null && value >= min && value <= max
 }

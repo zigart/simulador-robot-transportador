@@ -8,6 +8,7 @@ import {
   parseDecimal,
   toInputString,
   validarEntrada,
+  visitaSinDatos,
 } from './query.js'
 
 describe('query de los datos del problema', () => {
@@ -25,6 +26,9 @@ describe('query de los datos del problema', () => {
 
     expect(toInputString(reposo.v0)).toBe('0')
     expect(construirQuery(reposo)).toBe('?T=4&d=2&x0=0&v0=0&tf=10')
+    expect(visitaSinDatos('')).toBe(true)
+    expect(visitaSinDatos('?')).toBe(true)
+    expect(visitaSinDatos('?T=8&d=14&v0=0.5')).toBe(false)
     expect(leerQuery('?v0=0.5')).toMatchObject({ T: 4, d: 2, x0: 0, v0: 0.5, tf: 10 })
     expect(leerQuery('?v0=0,5').v0).toBe(0.5)
   })
