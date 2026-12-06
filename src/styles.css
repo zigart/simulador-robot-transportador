@@ -247,7 +247,7 @@ button:disabled {
   overflow: hidden;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: #1f2937;
+  background: #e2e8f0;
   line-height: 0;
 }
 
@@ -258,7 +258,7 @@ button:disabled {
 }
 
 .scene-placeholder {
-  height: 300px;
+  height: 220px;
 }
 
 .anim-controls {
