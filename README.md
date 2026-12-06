@@ -26,7 +26,7 @@ Con host explícito:
 npm run dev -- --host 127.0.0.1
 ```
 
-y entrá a `http://127.0.0.1:5173/simulador-robot-transportador/`.
+y entrá a `http://127.0.0.1:5173/`.
 
 ## Build de producción
 
@@ -42,7 +42,9 @@ npm test
 
 ## GitHub Pages
 
-La base de Vite es `/simulador-robot-transportador/`, el nombre del repositorio en GitHub Pages. El workflow `.github/workflows/deploy.yml` publica `dist/` al pushear a `main`. El sitio queda en `https://zigart.github.io/simulador-robot-transportador/` después de activar Pages con origen “GitHub Actions”.
+El sitio publicado está en `docs/` (salida de `vite build --outDir docs`). GitHub Pages, con origen la rama `main` y carpeta `/docs`, lo sirve en `https://zigart.github.io/simulador-robot-transportador/`.
+
+Si Pages sigue apuntando a la raíz del repo, el `index.html` de desarrollo pide `/src/main.jsx` y la página queda en blanco. En [Settings → Pages](https://github.com/zigart/simulador-robot-transportador/settings/pages) elegí **Deploy from a branch**, rama **main**, carpeta **/docs**.
 
 ## Casos del trabajo
 
