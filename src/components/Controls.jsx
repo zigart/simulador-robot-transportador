@@ -1,5 +1,3 @@
-import { textoPi } from '../laplace/solver.js'
-
 function Field({ id, label, unit, value, onChange, error, wide }) {
   const errorId = error ? `${id}-error` : undefined
 
@@ -33,7 +31,7 @@ function Field({ id, label, unit, value, onChange, error, wide }) {
   )
 }
 
-function Controls({ draft, errors, derivados, canSimular, onChange, onSimular, onInteractuar }) {
+function Controls({ draft, errors, canSimular, onChange, onSimular, onInteractuar }) {
   return (
     <section className="panel">
       <div className="section-heading">
@@ -43,11 +41,6 @@ function Controls({ draft, errors, derivados, canSimular, onChange, onSimular, o
           ω y A salen de T y d.
         </p>
       </div>
-
-      <ul className="constants" aria-label="Parámetros derivados">
-        <li>ω = 2π/T{derivados ? ` = ${textoPi(derivados.omega)} rad/s` : ''}</li>
-        <li>A = 2πd/T²{derivados ? ` = ${textoPi(derivados.A)} m/s²` : ''}</li>
-      </ul>
 
       <form
         autoComplete="off"
