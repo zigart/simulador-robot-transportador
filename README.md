@@ -1,4 +1,4 @@
-# Carro en una guía · Laplace
+# robot transportador
 
 Simulador web, 100 % en el navegador, del carro que sale por una guía recta, recorre una distancia d y vuelve. La aceleración es senoidal y la ecuación diferencial se resuelve con la transformada de Laplace.
 
