@@ -2,9 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Animation from './components/Animation.jsx'
 import Charts from './components/Charts.jsx'
 import Controls from './components/Controls.jsx'
-import LaplaceSteps from './components/LaplaceSteps.jsx'
 import Metrics from './components/Metrics.jsx'
-import { derivar } from './laplace/solver.js'
+import { derivar, textoPi } from './laplace/solver.js'
 import {
   alCambiarCampo,
   estadoInicial,
@@ -71,13 +70,18 @@ function App() {
     aplicarEstado(parsed.estado)
   }
 
+  const parametros = derivados ?? derivar(sim.T, sim.d)
+
   return (
     <main className="app-shell">
+      <p className="parametros" aria-label="Parámetros derivados">
+        <span>ω = 2π/T = {textoPi(parametros.omega)} rad/s</span>
+        <span>A = 2πd/T² = {textoPi(parametros.A)} m/s²</span>
+      </p>
       <div className="layout">
         <Controls
           draft={draft}
           errors={parsed.errors}
-          derivados={derivados}
           canSimular={parsed.isValid}
           onChange={updateField}
           onSimular={handleSimular}
@@ -88,7 +92,6 @@ function App() {
 
       <Animation T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} tf={sim.tf} resetToken={resetToken} />
       <Charts T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} tf={sim.tf} />
-      <LaplaceSteps T={sim.T} d={sim.d} x0={sim.x0} v0={sim.v0} />
     </main>
   )
 }

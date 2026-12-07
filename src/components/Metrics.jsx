@@ -24,14 +24,6 @@ function Metrics({ T, d, x0, v0, tf }) {
           <strong>{formatEs(m.vmin, 4)} m/s</strong>
         </article>
         <article>
-          <span>Distancia recorrida</span>
-          <strong>{formatEs(m.distancia, 4)} m</strong>
-        </article>
-        <article>
-          <span>Desplazamiento neto</span>
-          <strong>{formatEs(m.desplazamiento, 4)} m</strong>
-        </article>
-        <article>
           <span>Posición al terminar la ida, x({ida} s)</span>
           <strong>{formatEs(m.xT, 4)} m</strong>
         </article>
